@@ -1,6 +1,6 @@
 {
   "name": "honghu-video",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "鸿鹄视频 - 本地视频播放器",
   "main": "main.js",
   "scripts": {
@@ -32,7 +32,22 @@
       "package.json",
       "LICENSE",
       "LICENSE-GPLv2.txt",
+      "DISCLAIMER.txt",
       "vendor/**/*"
+    ],
+    "extraFiles": [
+      {
+        "from": "DISCLAIMER.txt",
+        "to": "DISCLAIMER.txt"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      },
+      {
+        "from": "LICENSE-GPLv2.txt",
+        "to": "LICENSE-GPLv2.txt"
+      }
     ],
     "win": {
       "icon": "app-icon-v4.ico",

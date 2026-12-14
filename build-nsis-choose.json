@@ -1,9 +1,79 @@
 {
   "appId": "com.honghu.video",
   "productName": "鸿鹄视频",
-  "win": {
-    "icon": "app-icon-v4.ico"
+  "asar": false,
+  "electronDist": "node_modules/electron/dist",
+  "directories": {
+    "output": "dist"
   },
+  "files": [
+    "main.js",
+    "preload.js",
+    "renderer.js",
+    "index.html",
+    "style.css",
+    "mpv-controller.js",
+    "win-helper.exe",
+    "app-icon-v4.ico",
+    "package.json",
+    "LICENSE",
+    "LICENSE-GPLv2.txt",
+    "DISCLAIMER.txt",
+    "vendor/**/*"
+  ],
+  "extraFiles": [
+    {
+      "from": "DISCLAIMER.txt",
+      "to": "DISCLAIMER.txt"
+    },
+    {
+      "from": "LICENSE",
+      "to": "LICENSE.txt"
+    },
+    {
+      "from": "LICENSE-GPLv2.txt",
+      "to": "LICENSE-GPLv2.txt"
+    }
+  ],
+  "win": {
+    "icon": "app-icon-v4.ico",
+    "target": [
+      {
+        "target": "nsis",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "fileAssociations": [
+    {
+      "ext": [
+        "mp4",
+        "mkv",
+        "avi",
+        "mov",
+        "flv",
+        "wmv",
+        "webm",
+        "m4v",
+        "ts",
+        "m2ts",
+        "rmvb",
+        "rm",
+        "mpg",
+        "mpeg",
+        "3gp",
+        "vob",
+        "dat",
+        "asf"
+      ],
+      "name": "HonghuVideo.Video",
+      "description": "视频文件",
+      "icon": "app-icon-v4.ico",
+      "role": "Viewer"
+    }
+  ],
   "nsis": {
     "oneClick": false,
     "perMachine": false,
