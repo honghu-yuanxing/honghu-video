@@ -367,6 +367,10 @@ setInterval(pollState, 400);
 
 // 初始化
 api2.ready();
+api2.getVersion().then((v) => {
+  const el = $('appVersion');
+  if (el && v) el.textContent = 'v' + v;
+}).catch(() => {});
 volume.value = settings.volume ?? 0.8;
 $('volLabel').textContent = Math.round((settings.volume ?? 0.8) * 100);
 $('speedLabel').textContent = (settings.speed || 1).toFixed(2).replace(/0$/, '') + 'x';

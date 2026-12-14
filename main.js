@@ -203,6 +203,8 @@ const startFile = process.argv.slice(1).find((a) => VIDEO_EXT.includes(path.extn
 if (startFile) pendingFile = startFile;
 
 /* ---------- IPC ---------- */
+ipcMain.handle('app-version', () => app.getVersion());
+
 ipcMain.handle('open-file-dialog', async () => {
   const res = await dialog.showOpenDialog(win, {
     title: '打开视频',

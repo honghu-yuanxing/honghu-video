@@ -1,6 +1,7 @@
 const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 contextBridge.exposeInMainWorld('bridge', {
+  getVersion: () => ipcRenderer.invoke('app-version'),
   openFiles: () => ipcRenderer.invoke('open-file-dialog'),
   saveImage: (dataUrl, name) => ipcRenderer.invoke('save-image', dataUrl, name),
   getPathForFile: (file) => webUtils.getPathForFile(file),

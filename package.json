@@ -1,8 +1,24 @@
 {
   "name": "honghu-video",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "鸿鹄视频 - 本地视频播放器",
   "main": "main.js",
+  "license": "MIT",
+  "homepage": "https://github.com/honghu-yuanxing/honghu-video#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/honghu-yuanxing/honghu-video.git"
+  },
+  "bugs": {
+    "url": "https://github.com/honghu-yuanxing/honghu-video/issues"
+  },
+  "keywords": [
+    "video-player",
+    "mpv",
+    "electron",
+    "windows",
+    "播放器"
+  ],
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder --win nsis"
