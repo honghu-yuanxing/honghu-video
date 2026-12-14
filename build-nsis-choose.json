@@ -1,0 +1,21 @@
+{
+  "appId": "com.honghu.video",
+  "productName": "鸿鹄视频",
+  "win": {
+    "icon": "app-icon-v4.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "shortcutName": "鸿鹄视频",
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": true,
+    "installerIcon": "app-icon-v4.ico",
+    "uninstallerIcon": "app-icon-v4.ico",
+    "artifactName": "鸿鹄视频-自选目录版-${version}.exe"
+  }
+}

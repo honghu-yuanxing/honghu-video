@@ -1,0 +1,33 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+build/
+
+# 超过 GitHub 100MB 单文件限制的大体积二进制
+# 发布时通过 Release 附件提供，或按 README 步骤自行准备
+vendor/mpv/mpv.exe
+
+# PyInstaller 打包产物（由 win-helper.py 生成）
+win-helper.exe
+*.spec
+
+# 调试与临时文件
+.trash-debug/
+electron.log
+*.log
+_*.png
+
+# 本地生成的快捷方式与辅助脚本（含本机路径，不适合公开）
+*.lnk
+register-assoc.ps1
+make-shortcut.py
+
+# 工作区数据
+.workbuddy/
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store

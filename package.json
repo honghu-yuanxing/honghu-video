@@ -1,0 +1,86 @@
+{
+  "name": "honghu-video",
+  "version": "1.0.2",
+  "description": "鸿鹄视频 - 本地视频播放器",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "author": "鸿鹄视频",
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.honghu.video",
+    "productName": "鸿鹄视频",
+    "asar": false,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "mpv-controller.js",
+      "win-helper.exe",
+      "app-icon-v4.ico",
+      "package.json",
+      "vendor/**/*"
+    ],
+    "win": {
+      "icon": "app-icon-v4.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "mp4",
+          "mkv",
+          "avi",
+          "mov",
+          "flv",
+          "wmv",
+          "webm",
+          "m4v",
+          "ts",
+          "m2ts",
+          "rmvb",
+          "rm",
+          "mpg",
+          "mpeg",
+          "3gp",
+          "vob",
+          "dat",
+          "asf"
+        ],
+        "name": "HonghuVideo.Video",
+        "description": "视频文件",
+        "icon": "app-icon-v4.ico",
+        "role": "Viewer"
+      }
+    ],
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "鸿鹄视频",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": true,
+      "artifactName": "鸿鹄视频-安装包-${version}.exe"
+    }
+  }
+}

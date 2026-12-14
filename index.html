@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鸿鹄视频</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 标题栏 -->
+    <header id="titlebar">
+      <div class="brand" draggable="false">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="#6ea8fe" d="M12 2L2 7l10 5 10-5-10-5zm0 7.5L5.2 6 12 3.5 18.8 6 12 9.5zM3 9v8.5l9 4.5 9-4.5V9l-9 4.5L3 9z"/></svg>
+        <span>鸿鹄视频</span>
+        <span class="version">v0.1</span>
+      </div>
+      <div class="title-file" id="titleFile">未打开视频</div>
+      <div class="win-controls">
+        <button id="btnMin" title="最小化"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+        <button id="btnMax" title="最大化"><svg viewBox="0 0 12 12"><rect x="2.5" y="2.5" width="7" height="7" fill="none"/></svg></button>
+        <button id="btnClose" title="关闭"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8"/></svg></button>
+      </div>
+    </header>
+
+    <!-- 主体 -->
+    <main id="main">
+      <section id="stage">
+        <video id="video" playsinline></video>
+        <div id="centerPlay" class="center-play hidden">
+          <svg viewBox="0 0 24 24" width="56" height="56"><circle cx="12" cy="12" r="11" fill="rgba(0,0,0,.45)" stroke="#fff" stroke-width="1"/><path d="M9 7l9 5-9 5V7z" fill="#fff"/></svg>
+        </div>
+        <div id="emptyState">
+          <svg viewBox="0 0 24 24" width="72" height="72" opacity=".5"><rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#8b93a7" stroke-width="1.2"/><path d="M10 8l6 4-6 4V8z" fill="#8b93a7"/></svg>
+          <p>拖入视频文件，或点击打开</p>
+          <button id="btnOpenBig">选择视频</button>
+        </div>
+        <div id="dropMask" class="hidden"><div>松开以打开视频</div></div>
+        <div id="toast" class="hidden"></div>
+      </section>
+
+      <aside id="playlist" class="hidden">
+        <div class="pl-head">
+          <span>播放列表</span>
+          <button id="btnClearList" title="清空列表">清空</button>
+        </div>
+        <ul id="plItems"></ul>
+        <div class="pl-foot">共 <span id="plCount">0</span> 个文件</div>
+      </aside>
+    </main>
+
+    <!-- 控制栏 -->
+    <footer id="controls">
+      <div class="seek-row">
+        <span id="curTime" class="time">00:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" step="1">
+        <span id="durTime" class="time">00:00</span>
+      </div>
+      <div class="ctrl-row">
+        <div class="ctrl-left">
+          <button id="btnPrev" title="上一个 (PageUp)"><svg viewBox="0 0 24 24"><path d="M6 5v14M19 5L9 12l10 7V5z"/></svg></button>
+          <button id="btnPlay" class="primary" title="播放/暂停 (空格)"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8V4z"/></svg></button>
+          <button id="btnNext" title="下一个 (PageDown)"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7V5z"/></svg></button>
+          <button id="btnStop" title="停止 (S)"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12"/></svg></button>
+        </div>
+        <div class="ctrl-mid">
+          <button id="btnMute" title="静音 (M)"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4zM17 9c1.5 1.5 1.5 4.5 0 6"/></svg></button>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+          <span id="volLabel" class="vol-label">80</span>
+        </div>
+        <div class="ctrl-right">
+          <button id="btnSpeed" title="倍速"><span id="speedLabel">1.0x</span></button>
+          <button id="btnShot" title="截图 (C)"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v12H4V7z"/><circle cx="12" cy="13" r="3.5" fill="none"/></svg></button>
+          <button id="btnFolder" title="打开所在文件夹 (D)"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3V6z" fill="none" stroke-width="1.5"/><path d="M3 6h6l2 2h10" fill="none" stroke-width="1.5"/></svg></button>
+          <button id="btnList" title="播放列表 (L)"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+          <button id="btnFull" title="全屏 (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
